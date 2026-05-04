@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kavárna u Libuše | Kavárna v prvorepublikovém stylu</title>
+    <meta name="description" content="Kavárna u Libuše v Rožnově pod Radhoštěm. Vstupte do doby elegance a noblesy. Výběrová káva, domácí frgály a polední menu na Masarykově náměstí.">
+    <meta property="og:title" content="Kavárna u Libuše">
+    <meta property="og:description" content="Kavárna v prvorepublikovém stylu v srdci Rožnova pod Radhoštěm.">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://kavarnaulibuse.cz/">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & THEME
+           ========================================================================== */
+        :root {
+            --cream: #F5ECD7;
+            --espresso: #2C1810;
+            --gold: #B8860B;
+            --rosewood: #8B2635;
+            --ivory: #FAF6EE;
+            --warm-grey: #6B5B4E;
+            
+            --font-head: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 20px rgba(44, 24, 16, 0.08);
+        }
+
+        /* ==========================================================================
+           2. RESET & BASE STYLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--warm-grey);
+            background-color: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-head);
+            color: var(--espresso);
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        /* ==========================================================================
+           3. TYPOGRAPHY & MOTIFS
+           ========================================================================== */
+        .accent-label {
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        /* Art Deco Divider */
+        .deco-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        .deco-divider::before,
+        .deco-divider::after {
+            content: '';
+            height: 1px;
+            background-color: var(--gold);
+            width: 60px;
+        }
+        .deco-divider-icon {
+            width: 12px;
+            height: 12px;
+            background-color: var(--gold);
+            transform: rotate(45deg);
+            margin: 0 15px;
+        }
+
+        /* Double Border Frame */
+        .art-deco-frame {
+            position: relative;
+            padding: 2rem;
+            border: 1px solid var(--gold);
+            background-color: var(--ivory);
+        }
+        .art-deco-frame::before {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            border: 1px solid rgba(184, 134, 11, 0.3);
+            pointer-events: none;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.8rem;
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+        .btn-gold {
+            background-color: var(--gold);
+            color: #fff;
+        }
+        .btn-gold:hover {
+            background-color: var(--espresso);
+        }
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .btn-outline:hover {
+            background-color: var(--rosewood);
+            border-color: var(--rosewood);
+            color: #fff;
+        }
+
+        /* ==========================================================================
+           4. NAVIGATION
+           ========================================================================== */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1.2rem 0;
+            transition: var(--transition);
+            border-bottom: 1px solid transparent;
+        }
+        nav.scrolled {
+            background-color: var(--cream);
+            box-shadow: var(--shadow);
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(184, 134, 11, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--ivory);
+            text-decoration: none;
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 2px;
+        }
+        nav.scrolled .nav-logo {
+            color: var(--espresso);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--ivory);
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+        nav.scrolled .nav-links a {
+            color: var(--espresso);
+        }
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-phone {
+            color: var(--ivory);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        nav.scrolled .nav-phone {
+            color: var(--espresso);
+        }
+
+        .lang-toggle {
+            display: flex;
+            gap: 0.5rem;
+            color: var(--ivory);
+            font-size: 0.85rem;
+        }
+        nav.scrolled .lang-toggle {
+            color: var(--espresso);
+        }
+        .lang-toggle span {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+        .lang-toggle span.active, .lang-toggle span:hover {
+            opacity: 1;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            color: var(--ivory);
+        }
+        nav.scrolled .hamburger {
+            color: var(--espresso);
+        }
+
+        /* Mobile Menu */
+        @media (max-width: 1024px) {
+            .nav-links, .nav-phone, .nav-cta {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .nav-menu-mobile {
+                position: fixed;
+                top: 0; left: 0; right: 0;
+                background-color: var(--espresso);
+                padding: 5rem 2rem 2rem;
+                flex-direction: column;
+                gap: 1.5rem;
+                transform: translateY(-100%);
+                transition: transform 0.4s ease-in-out;
+                z-index: 999;
+            }
+            .nav-menu-mobile.active {
+                transform: translateY(0);
+            }
+            .nav-menu-mobile a {
+                color: var(--ivory);
+                font-size: 1.2rem;
+                display: block;
+                text-align: center;
+            }
+            .nav-menu-mobile .btn {
+                width: 100%;
+                margin-top: 1rem;
+            }
+        }
+
+        /* ==========================================================================
+           5. HERO SECTION
+           ========================================================================== */
+        #hero {
+            height: 100vh;
+            min-height: 600px;
+            background: radial-gradient(circle at center, rgba(107, 91, 78, 0.8) 0%, rgba(44, 24, 16, 0.95) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        /* Subtle noise texture */
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.05"/%3E%3C/svg%3E');
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 3rem 2rem;
+            border: 1px solid var(--gold);
+            background-color: rgba(44, 24, 16, 0.6);
+            backdrop-filter: blur(4px);
+        }
+        .hero-content::before {
+            content: '';
+            position: absolute;
+            top: 6px; left: 6px; right: 6px; bottom: 6px;
+            border: 1px solid rgba(184, 134, 11, 0.4);
+            pointer-events: none;
+        }
+
+        .hero-content h1 {
+            color: var(--ivory);
+            font-size: 4rem;
+            margin: 1rem 0 0.5rem;
+            line-height: 1.1;
+        }
+        
+        .hero-subtitle {
+            color: var(--gold);
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-desc {
+            color: var(--cream);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            animation: bounce 2s infinite;
+            z-index: 2;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+            40% { transform: translate(-50%, -15px); }
+            60% { transform: translate(-50%, -7px); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .hero-buttons { flex-direction: column; }
+        }
+
+        /* ==========================================================================
+           6. TRUST BAR
+           ========================================================================== */
+        #trust {
+            background-color: var(--espresso);
+            color: var(--ivory);
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .trust-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-family: var(--font-head);
+            font-size: 1.1rem;
+        }
+
+        .trust-item i {
+            color: var(--gold);
+        }
+
+        .trust-sep {
+            width: 1px;
+            height: 30px;
+            background-color: rgba(184, 134, 11, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .trust-grid {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 2rem;
+            }
+            .trust-sep { display: none; }
+        }
+
+        /* ==========================================================================
+           7. OUR STORY
+           ========================================================================== */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .story-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .year-deco {
+            text-align: center;
+            padding: 4rem;
+            background-color: var(--ivory);
+            position: relative;
+        }
+        
+        .year-deco::before, .year-deco::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--gold);
+        }
+        .year-deco::before {
+            top: 10px; left: 10px;
+            border-right: none;
+            border-bottom: none;
+        }
+        .year-deco::after {
+            bottom: 10px; right: 10px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .year-number {
+            font-family: var(--font-head);
+            font-size: 6rem;
+            color: var(--espresso);
+            line-height: 1;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .story-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .year-number { font-size: 4rem; }
+            .year-deco { padding: 2rem; }
+        }
+
+        /* ==========================================================================
+           8. MENU HIGHLIGHTS
+           ========================================================================== */
+        #menu {
+            background-color: var(--ivory);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background-color: #fff;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border-top: 3px solid var(--gold);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: var(--rosewood);
+        }
+
+        .menu-card::after {
+            content: '';
+            position: absolute;
+            top: 5px; left: 5px; right: 5px; bottom: 5px;
+            border: 1px solid rgba(184, 134, 11, 0.1);
+            pointer-events: none;
+        }
+
+        .menu-icon {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px; height: 60px;
+            background-color: var(--cream);
+            border-radius: 50%;
+            color: var(--espresso);
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        @media (max-width: 1024px) {
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .menu-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ==========================================================================
+           9. DAILY LUNCH MENU
+           ========================================================================== */
+        .lunch-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .lunch-status-badge {
+            display: inline-block;
+            background-color: var(--cream);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid var(--gold);
+            color: var(--espresso);
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .lunch-list {
+            text-align: left;
+            background-color: var(--ivory);
+            padding: 2rem;
+            border-left: 3px solid var(--rosewood);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .lunch-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed rgba(107, 91, 78, 0.3);
+        }
+        .lunch-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .lunch-item-title {
+            font-weight: 700;
+            color: var(--espresso);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .lunch-price {
+            color: var(--rosewood);
+        }
+
+        .lunch-note {
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        /* ==========================================================================
+           10. HOURS & LOCATION
+           ========================================================================== */
+        #info {
+            background-color: var(--ivory);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .hours-box {
+            background-color: #fff;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .live-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        .status-open { background-color: #e8f5e9; color: #2e7d32; }
+        .status-closed { background-color: #ffebee; color: #c62828; }
+        .status-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+        }
+        .status-open .status-dot { background-color: #4caf50; box-shadow: 0 0 8px #4caf50; }
+        .status-closed .status-dot { background-color: #f44336; box-shadow: 0 0 8px #f44336; }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .hours-list li.today {
+            font-weight: 700;
+            color: var(--espresso);
+            background-color: var(--cream);
+            padding: 0.8rem 1rem;
+            margin: 0 -1rem;
+            border-left: 3px solid var(--gold);
+        }
+        .hours-extended {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-top: 0.2rem;
+            font-weight: 400;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 300px;
+            background-color: #e0e0e0;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .contact-details {
+            font-size: 1.1rem;
+        }
+        .contact-details p { margin-bottom: 0.5rem; }
+        .contact-details i { color: var(--gold); margin-right: 0.5rem; width: 20px; text-align: center;}
+
+        .cash-only-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--cream);
+            color: var(--espresso);
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--rosewood);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .info-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+
+        /* ==========================================================================
+           11. ATMOSPHERE
+           ========================================================================== */
+        #atmosphere {
+            background-color: var(--espresso);
+            color: var(--ivory);
+        }
+
+        #atmosphere .section-title { color: var(--gold); }
+        #atmosphere .deco-divider::before, 
+        #atmosphere .deco-divider::after { background-color: rgba(184, 134, 11, 0.5); }
+
+        .atm-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .atm-icon {
+            width: 80px; height: 80px;
+            margin: 0 auto 1.5rem;
+            border: 1px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--gold);
+        }
+
+        .atm-grid h3 { color: var(--ivory); margin-bottom: 1rem; }
+        .atm-grid p { opacity: 0.8; font-size: 0.95rem; }
+
+        @media (max-width: 1024px) { .atm-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .atm-grid { grid-template-columns: 1fr; } }
+
+        /* ==========================================================================
+           12. RESERVATIONS
+           ========================================================================== */
+        .res-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 4rem;
+        }
+
+        .res-form {
+            background-color: #fff;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: var(--espresso);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ccc;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            background-color: #fafafa;
+            transition: var(--transition);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold);
+            background-color: #fff;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-note {
+            font-size: 0.85rem;
+            color: var(--warm-grey);
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .res-info h3 { margin-bottom: 1.5rem; }
+        .huge-phone {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            color: var(--rosewood);
+            display: block;
+            margin: 1rem 0;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .res-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .res-form { padding: 1.5rem; }
+        }
+
+        /* ==========================================================================
+           13. FOOTER
+           ========================================================================== */
+        footer {
+            background-color: var(--espresso);
+            color: var(--ivory);
+            border-top: 2px solid var(--gold);
+            padding: 4rem 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-family: var(--font-head);
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-tagline { opacity: 0.7; font-style: italic; margin-bottom: 1.5rem; }
+
+        .footer-title {
+            font-family: var(--font-head);
+            color: var(--ivory);
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 30px; height: 1px;
+            background-color: var(--gold);
+        }
+
+        .footer-links li { margin-bottom: 0.5rem; }
+        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--ivory);
+            margin-top: 1rem;
+        }
+        .social-link:hover { color: #1877F2; } /* FB Blue */
+
+        .footer-bottom {
+            background-color: #1a0e0a;
+            padding: 1.5rem 0;
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-title::after { left: 50%; transform: translateX(-50%); }
+            .footer-links a:hover { padding-left: 0; }
+        }
+
+        /* ==========================================================================
+           14. UTILITIES & COMPONENTS
+           ========================================================================== */
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Mobile CTA */
+        .mobile-cta {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            background-color: var(--gold);
+            color: #fff;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 99;
+            transition: var(--transition);
+        }
+        .mobile-cta:hover { transform: scale(1.1); background-color: var(--rosewood); }
+        @media (max-width: 768px) { .mobile-cta { display: flex; } }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #4caf50;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <div class="lang-toggle">
+                <span class="lang-btn active" data-lang="cs">CS</span>|
+                <span class="lang-btn" data-lang="en">EN</span>|
+                <span class="lang-btn" data-lang="de">DE</span>
+            </div>
+            
+            <a href="#hero" class="nav-logo">Kavárna u Libuše</a>
+            
+            <ul class="nav-links">
+                <li><a href="#story" data-i18n="nav.cafe">Kavárna</a></li>
+                <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+                <li><a href="#info" data-i18n="nav.hours">Otevírací doba</a></li>
+                <li><a href="#reservation" data-i18n="nav.reservations">Rezervace</a></li>
+                <li><a href="#footer" data-i18n="nav.contact">Kontakt</a></li>
+            </ul>
+            
+            <div class="nav-right">
+                <a href="tel:+420605984889" class="nav-phone"><i data-lucide="phone" size="18"></i> +420 605 984 889</a>
+                <a href="#reservation" class="btn btn-gold nav-cta" data-i18n="nav.book">Rezervovat</a>
+            </div>
+
+            <div class="hamburger" id="hamburger" aria-label="Menu">
+                <i data-lucide="menu" size="28"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="nav-menu-mobile" id="mobile-menu">
+        <a href="#story" class="mobile-link" data-i18n="nav.cafe">Kavárna</a>
+        <a href="#menu" class="mobile-link" data-i18n="nav.menu">Menu</a>
+        <a href="#info" class="mobile-link" data-i18n="nav.hours">Otevírací doba</a>
+        <a href="#reservation" class="mobile-link" data-i18n="nav.reservations">Rezervace</a>
+        <a href="#footer" class="mobile-link" data-i18n="nav.contact">Kontakt</a>
+        <a href="#reservation" class="btn btn-gold mobile-link" data-i18n="nav.book">Rezervovat</a>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header id="hero">
+        <div class="hero-content fade-in">
+            <div class="accent-label" data-i18n="hero.label">OD ROKU 1884 · MASARYKOVO NÁMĚSTÍ</div>
+            <h1>Kavárna u Libuše</h1>
+            <div class="hero-subtitle" data-i18n="hero.subtitle">Kavárna v prvorepublikovém stylu</div>
+            
+            <div class="deco-divider">
+                <div class="deco-divider-icon"></div>
+            </div>
+            
+            <p class="hero-desc" data-i18n="hero.desc">Vstupte do doby elegance a noblesy. Vychutnejte si výběrovou kávu a poctivé domácí dezerty v historickém srdci Rožnova pod Radhoštěm.</p>
+            
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-gold" data-i18n="hero.btn1">Prohlédnout menu</a>
+                <a href="#reservation" class="btn btn-outline" data-i18n="hero.btn2">Zarezervovat stůl</a>
+            </div>
+        </div>
+        <a href="#trust" class="scroll-down" aria-label="Scroll down">
+            <i data-lucide="chevron-down" size="32"></i>
+        </a>
+    </header>
+
+    <!-- TRUST BAR -->
+    <section id="trust">
+        <div class="container trust-grid fade-in">
+            <div class="trust-item"><i data-lucide="coffee"></i> <span data-i18n="trust.1">Kvalitní káva</span></div>
+            <div class="trust-sep"></div>
+            <div class="trust-item"><i data-lucide="cake-slice"></i> <span data-i18n="trust.2">Domácí frgály</span></div>
+            <div class="trust-sep"></div>
+            <div class="trust-item"><i data-lucide="sun"></i> <span data-i18n="trust.3">Terasa v létě</span></div>
+            <div class="trust-sep"></div>
+            <div class="trust-item"><i data-lucide="map-pin"></i> <span data-i18n="trust.4">Centrum Rožnova</span></div>
+        </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section id="story" class="section-padding">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-text fade-in">
+                    <div class="accent-label" data-i18n="story.subtitle">O KAVÁRNĚ</div>
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;" data-i18n="story.title">Náš příběh</h2>
+                    <p data-i18n="story.p1">Historie naší budovy na Masarykově náměstí sahá až do roku 1884. Během staletí místo žilo vlastním životem – od původního využití, přes hotel, oblíbený bufet až po restauraci, která zde působila od roku 2001.</p>
+                    <p data-i18n="story.p2">V březnu roku 2017 jsme otevřeli Kavárnu u Libuše. Naším cílem bylo vrátit do Rožnova pod Radhoštěm prvorepublikovou eleganci, místo pro klidná setkání a kvalitní gastronomii.</p>
+                    <p data-i18n="story.p3">Nabízíme příjemné posezení s kapacitou 30 míst, doplněné o krásnou letní terasu. Jsme hrdí na naše tradiční domácí dezerty, zejména vyhlášené frgály z nedaleké Horní Bečvy.</p>
+                </div>
+                <div class="story-visual fade-in">
+                    <div class="year-deco">
+                        <div class="accent-label" data-i18n="story.est">ZALOŽENO / BUDOVA Z ROKU</div>
+                        <div class="year-number">1884</div>
+                        <div class="accent-label">ROŽNOV POD RADHOŠTĚM</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU HIGHLIGHTS -->
+    <section id="menu" class="section-padding">
+        <div class="container">
+            <div class="accent-label" style="text-align: center;">NAŠE NABÍDKA</div>
+            <h2 class="section-title" data-i18n="menu.title">Z našeho lístku</h2>
+            
+            <div class="menu-grid fade-in">
+                <!-- Card 1 -->
+                <div class="menu-card art-deco-frame">
+                    <div class="menu-icon"><i data-lucide="coffee" size="28"></i></div>
+                    <h3 data-i18n="menu.c1.title">Espresso & Kávy</h3>
+                    <p data-i18n="menu.c1.desc">Pečlivě připravená káva pro každého milovníka kofeinu.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="menu-card art-deco-frame">
+                    <div class="menu-icon"><i data-lucide="cup-soda" size="28"></i></div>
+                    <h3 data-i18n="menu.c2.title">Čaje & Horké nápoje</h3>
+                    <p data-i18n="menu.c2.desc">Výběr kvalitních čajů a teplých nápojů pro zahřátí.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="menu-card art-deco-frame">
+                    <div class="menu-icon"><i data-lucide="glass-water" size="28"></i></div>
+                    <h3 data-i18n="menu.c3.title">Limonády & Nealko</h3>
+                    <p data-i18n="menu.c3.desc">Osvěžující nápoje připravené s péčí a láskou.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="menu-card art-deco-frame">
+                    <div class="menu-icon"><i data-lucide="utensils" size="28"></i></div>
+                    <h3 data-i18n="menu.c4.title">Polední menu</h3>
+                    <p data-i18n="menu.c4.desc">Každý pracovní den nabízíme výběr z obědového menu. Od 160 Kč.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="menu-card art-deco-frame">
+                    <div class="menu-icon"><i data-lucide="chef-hat" size="28"></i></div>
+                    <h3 data-i18n="menu.c5.title">Domácí frgály</h3>
+                    <p data-i18n="menu.c5.desc">Tradiční valašský koláč z Horní Bečvy — neodolatelný zážitek.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="menu-card art-deco-frame">
+                    <div class="menu-icon"><i data-lucide="croissant" size="28"></i></div>
+                    <h3 data-i18n="menu.c6.title">Dezerty & Snídaně</h3>
+                    <p data-i18n="menu.c6.desc">Domácí dezerty a vydatné snídaně pro skvělý start dne.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DAILY LUNCH MENU -->
+    <section id="lunch" class="section-padding">
+        <div class="container fade-in">
+            <div class="lunch-container">
+                <h2 class="section-title" style="margin-bottom: 1rem;" data-i18n="lunch.title">Polední menu</h2>
+                
+                <div class="lunch-status-badge" id="lunch-status">
+                    <!-- JS fills this based on day -->
+                </div>
+
+                <div class="lunch-list">
+                    <div class="lunch-item">
+                        <div class="lunch-item-title">
+                            <span data-i18n="lunch.soup">Celerová krémová polévka (bezlepková)</span>
+                        </div>
+                        <div class="lunch-item-title" style="margin-top: 0.5rem;">
+                            <span data-i18n="lunch.m1">Záhorácký vepřový závitek, bramborová kaše</span>
+                            <span class="lunch-price">170 Kč</span>
+                        </div>
+                    </div>
+                    <div class="lunch-item">
+                        <div class="lunch-item-title">
+                            <span data-i18n="lunch.m2">Srbské kuřecí rizoto se zeleninou, sypané sýrem</span>
+                            <span class="lunch-price">160 Kč</span>
+                        </div>
+                    </div>
+                    <div class="lunch-item">
+                        <div class="lunch-item-title">
+                            <span data-i18n="lunch.m3">Špenátové palačinky plněné brynzou, smažená cibulka</span>
+                            <span class="lunch-price">160 Kč</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="lunch-note" data-i18n="lunch.note">Aktuální menu naleznete na místě nebo zavolejte.</p>
+                <a href="tel:+420605984889" class="btn btn-gold"><i data-lucide="phone" style="margin-right: 8px;" size="18"></i> <span data-i18n="lunch.cta">Zavolat a zjistit dnešní menu</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOURS & LOCATION -->
+    <section id="info" class="section-padding">
+        <div class="container">
+            <div class="info-grid">
+                
+                <!-- Hours -->
+                <div class="hours-box fade-in art-deco-frame">
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;" data-i18n="hours.title">Otevírací doba</h2>
+                    
+                    <div class="live-status" id="live-status">
+                        <div class="status-dot"></div>
+                        <span id="live-status-text">Zjišťuji...</span>
+                    </div>
+
+                    <ul class="hours-list" id="hours-list">
+                        <li data-day="1"><span data-i18n="hours.mon">Pondělí</span> <span>08:00 – 18:00</span></li>
+                        <li data-day="2"><span data-i18n="hours.tue">Úterý</span> <span>08:00 – 18:00</span></li>
+                        <li data-day="3">
+                            <div>
+                                <span data-i18n="hours.wed">Středa</span>
+                                <span class="hours-extended" data-i18n="hours.extended">⭐ Prodloužená provozní doba</span>
+                            </div>
+                            <span>08:00 – 21:00</span>
+                        </li>
+                        <li data-day="4"><span data-i18n="hours.thu">Čtvrtek</span> <span>08:00 – 18:00</span></li>
+                        <li data-day="5"><span data-i18n="hours.fri">Pátek</span> <span>08:00 – 18:00</span></li>
+                        <li data-day="6"><span data-i18n="hours.sat">Sobota</span> <span>08:00 – 18:00</span></li>
+                        <li data-day="0"><span data-i18n="hours.sun">Neděle</span> <span>08:00 – 18:00</span></li>
+                    </ul>
+                </div>
+
+                <!-- Location -->
+                <div class="location-box fade-in">
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;" data-i18n="loc.title">Kde nás najdete</h2>
+                    
+                    <div class="map-container">
+                        <iframe src="https://maps.google.com/maps?q=Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%2016,%20756%2061%20Ro%C5%BEnov%20pod%20Radho%C5%A1t%C4%9Bm&t=&z=16&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+
+                    <div class="contact-details">
+                        <p><i data-lucide="map-pin"></i> <strong>Masarykovo náměstí 16</strong><br><span style="padding-left: 28px;">756 61 Rožnov pod Radhoštěm</span></p>
+                        <p><i data-lucide="phone"></i> <a href="tel:+420605984889">+420 605 984 889</a></p>
+                    </div>
+
+                    <div class="cash-only-badge">
+                        <i data-lucide="banknote" size="20"></i> <span data-i18n="loc.cash">Platba pouze v hotovosti</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ATMOSPHERE -->
+    <section id="atmosphere" class="section-padding">
+        <div class="container fade-in">
+            <h2 class="section-title" data-i18n="atm.title">Proč k nám přijít?</h2>
+            <div class="deco-divider"><div class="deco-divider-icon"></div></div>
+            
+            <div class="atm-grid" style="margin-top: 3rem;">
+                <div>
+                    <div class="atm-icon"><i data-lucide="landmark" size="32"></i></div>
+                    <h3 data-i18n="atm.1.title">Historické prostředí</h3>
+                    <p data-i18n="atm.1.desc">Hostíme vás v budově s bohatou historií sahající do roku 1884.</p>
+                </div>
+                <div>
+                    <div class="atm-icon"><i data-lucide="gem" size="32"></i></div>
+                    <h3 data-i18n="atm.2.title">Prvorepublikový styl</h3>
+                    <p data-i18n="atm.2.desc">Interiér plný elegance a nostalgie meziválečného Československa.</p>
+                </div>
+                <div>
+                    <div class="atm-icon"><i data-lucide="sun" size="32"></i></div>
+                    <h3 data-i18n="atm.3.title">Letní terasa</h3>
+                    <p data-i18n="atm.3.desc">Slunečná terasa přímo na Masarykově náměstí v srdci Rožnova.</p>
+                </div>
+                <div>
+                    <div class="atm-icon"><i data-lucide="heart" size="32"></i></div>
+                    <h3 data-i18n="atm.4.title">Tradiční speciality</h3>
+                    <p data-i18n="atm.4.desc">Pravé valašské frgály a domácí dezerty, které jinde nenajdete.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESERVATION -->
+    <section id="reservation" class="section-padding">
+        <div class="container">
+            <div class="res-grid">
+                
+                <!-- Form -->
+                <div class="res-form fade-in art-deco-frame">
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 2rem;" data-i18n="res.title">Rezervace</h2>
+                    
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <label class="form-label" for="res-name" data-i18n="res.name">Jméno</label>
+                            <input type="text" id="res-name" class="form-control" required data-i18n-placeholder="res.name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="res-contact" data-i18n="res.contact">Telefon / E-mail</label>
+                            <input type="text" id="res-contact" class="form-control" required data-i18n-placeholder="res.contact">
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" for="res-date" data-i18n="res.date">Datum a čas</label>
+                                <input type="datetime-local" id="res-date" class="form-control" required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" for="res-guests" data-i18n="res.guests">Počet hostů</label>
+                                <select id="res-guests" class="form-control">
+                                    <option value="1">1</option>
+                                    <option value="2" selected>2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8+">8+</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="res-note" data-i18n="res.note">Poznámka</label>
+                            <textarea id="res-note" class="form-control"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-gold" style="width: 100%;" data-i18n="res.submit">Odeslat rezervaci</button>
+                        <p class="form-note" data-i18n="res.confirm">Rezervace je potvrzena telefonicky.</p>
+                    </form>
+                </div>
+
+                <!-- Info Sidebar -->
+                <div class="res-info fade-in" style="display: flex; flex-direction: column; justify-content: center;">
+                    <h3 data-i18n="res.contactUs">Nebo nám zavolejte</h3>
+                    <p data-i18n="res.desc">Přijímáme rezervace stolů i větších skupin. Zavolejte nám a my vám rádi vyjdeme vstříc.</p>
+                    
+                    <a href="tel:+420605984889" class="huge-phone">+420 605 984 889</a>
+                    
+                    <div style="margin-top: 1rem;">
+                        <p><strong>Masarykovo náměstí 16</strong><br>Rožnov pod Radhoštěm</p>
+                        <br>
+                        <div class="cash-only-badge" style="margin-top: 0;">
+                            <i data-lucide="banknote" size="18"></i> <span data-i18n="loc.cash">Platba pouze v hotovosti</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <div class="container footer-grid fade-in">
+            <div>
+                <a href="#" class="footer-logo">Kavárna u Libuše</a>
+                <p class="footer-tagline" data-i18n="hero.subtitle">Kavárna v prvorepublikovém stylu</p>
+                <p>Masarykovo náměstí 16<br>756 61 Rožnov pod Radhoštěm</p>
+                <a href="https://facebook.com/ulibuse" target="_blank" class="social-link">
+                    <i data-lucide="facebook"></i> Facebook
+                </a>
+            </div>
+            
+            <div>
+                <h4 class="footer-title" data-i18n="nav.hours">Otevírací doba</h4>
+                <ul style="opacity: 0.8; font-size: 0.95rem;">
+                    <li>Po-Út: 08:00 – 18:00</li>
+                    <li>St: 08:00 – 21:00</li>
+                    <li>Čt-Ne: 08:00 – 18:00</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="footer-title">Odkazy</h4>
+                <ul class="footer-links">
+                    <li><a href="#story" data-i18n="nav.cafe">O kavárně</a></li>
+                    <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+                    <li><a href="#lunch" data-i18n="lunch.title">Polední menu</a></li>
+                    <li><a href="#reservation" data-i18n="nav.reservations">Rezervace</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <span data-i18n="footer.rights">© 2024 Kavárna u Libuše · Masarykovo náměstí 16, Rožnov pod Radhoštěm</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky CTA -->
+    <a href="tel:+420605984889" class="mobile-cta" aria-label="Call us">
+        <i data-lucide="phone" size="24"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div id="toast" data-i18n="res.toast">Děkujeme! Brzy vás kontaktujeme.</div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Initialize Icons
+        lucide.createIcons();
+
+        // 2. Trilingual Dictionary
+        const translations = {
+            cs: {
+                'nav.cafe': 'Kavárna', 'nav.menu': 'Menu', 'nav.hours': 'Otevírací doba', 'nav.reservations': 'Rezervace', 'nav.contact': 'Kontakt', 'nav.book': 'Rezervovat',
+                'hero.label': 'OD ROKU 1884 · MASARYKOVO NÁMĚSTÍ', 'hero.subtitle': 'Kavárna v prvorepublikovém stylu',
+                'hero.desc': 'Vstupte do doby elegance a noblesy. Vychutnejte si výběrovou kávu a poctivé domácí dezerty v historickém srdci Rožnova pod Radhoštěm.',
+                'hero.btn1': 'Prohlédnout menu', 'hero.btn2': 'Zarezervovat stůl',
+                'trust.1': 'Kvalitní káva', 'trust.2': 'Domácí frgály', 'trust.3': 'Terasa v létě', 'trust.4': 'Centrum Rožnova',
+                'story.subtitle': 'O KAVÁRNĚ', 'story.title': 'Náš příběh', 'story.est': 'ZALOŽENO / BUDOVA Z ROKU',
+                'story.p1': 'Historie naší budovy na Masarykově náměstí sahá až do roku 1884. Během staletí místo žilo vlastním životem – od původního využití, přes hotel, oblíbený bufet až po restauraci, která zde působila od roku 2001.',
+                'story.p2': 'V březnu roku 2017 jsme otevřeli Kavárnu u Libuše. Naším cílem bylo vrátit do Rožnova pod Radhoštěm prvorepublikovou eleganci, místo pro klidná setkání a kvalitní gastronomii.',
+                'story.p3': 'Nabízíme příjemné posezení s kapacitou 30 míst, doplněné o krásnou letní terasu. Jsme hrdí na naše tradiční domácí dezerty, zejména vyhlášené frgály z nedaleké Horní Bečvy.',
+                'menu.title': 'Z našeho lístku',
+                'menu.c1.title': 'Espresso & Kávy', 'menu.c1.desc': 'Pečlivě připravená káva pro každého milovníka kofeinu.',
+                'menu.c2.title': 'Čaje & Horké nápoje', 'menu.c2.desc': 'Výběr kvalitních čajů a teplých nápojů pro zahřátí.',
+                'menu.c3.title': 'Limonády & Nealko', 'menu.c3.desc': 'Osvěžující nápoje připravené s péčí a láskou.',
+                'menu.c4.title': 'Polední menu', 'menu.c4.desc': 'Každý pracovní den nabízíme výběr z obědového menu. Od 160 Kč.',
+                'menu.c5.title': 'Domácí frgály', 'menu.c5.desc': 'Tradiční valašský koláč z Horní Bečvy — neodolatelný zážitek.',
+                'menu.c6.title': 'Dezerty & Snídaně', 'menu.c6.desc': 'Domácí dezerty a vydatné snídaně pro skvělý start dne.',
+                'lunch.title': 'Polední menu', 'lunch.note': 'Aktuální menu naleznete na místě nebo zavolejte.', 'lunch.cta': 'Zavolat a zjistit dnešní menu',
+                'lunch.soup': 'Celerová krémová polévka (bezlepková)',
+                'lunch.m1': 'Záhorácký vepřový závitek, bramborová kaše',
+                'lunch.m2': 'Srbské kuřecí rizoto se zeleninou, sypané sýrem',
+                'lunch.m3': 'Špenátové palačinky plněné brynzou, smažená cibulka',
+                'hours.title': 'Otevírací doba', 'loc.title': 'Kde nás najdete',
+                'hours.mon': 'Pondělí', 'hours.tue': 'Úterý', 'hours.wed': 'Středa', 'hours.thu': 'Čtvrtek', 'hours.fri': 'Pátek', 'hours.sat': 'Sobota', 'hours.sun': 'Neděle',
+                'hours.extended': '⭐ Prodloužená provozní doba', 'loc.cash': 'Platba pouze v hotovosti',
+                'atm.title': 'Proč k nám přijít?',
+                'atm.1.title': 'Historické prostředí', 'atm.1.desc': 'Hostíme vás v budově s bohatou historií sahající do roku 1884.',
+                'atm.2.title': 'Prvorepublikový styl', 'atm.2.desc': 'Interiér plný elegance a nostalgie meziválečného Československa.',
+                'atm.3.title': 'Letní terasa', 'atm.3.desc': 'Slunečná terasa přímo na Masarykově náměstí v srdci Rožnova.',
+                'atm.4.title': 'Tradiční speciality', 'atm.4.desc': 'Pravé valašské frgály a domácí dezerty, které jinde nenajdete.',
+                'res.title': 'Rezervace', 'res.name': 'Jméno', 'res.contact': 'Telefon / E-mail', 'res.date': 'Datum a čas', 'res.guests': 'Počet hostů', 'res.note': 'Poznámka',
+                'res.submit': 'Odeslat rezervaci', 'res.confirm': 'Rezervace je potvrzena telefonicky.', 'res.toast': 'Děkujeme! Brzy vás kontaktujeme.',
+                'res.contactUs': 'Nebo nám zavolejte', 'res.desc': 'Přijímáme rezervace stolů i větších skupin. Zavolejte nám a my vám rádi vyjdeme vstříc.',
+                'footer.rights': '© 2024 Kavárna u Libuše · Masarykovo náměstí 16, Rožnov pod Radhoštěm',
+                // dynamic JS strings
+                'status.open': 'Nyní otevřeno', 'status.closed': 'Zavřeno',
+                'lunch.week': 'Dnes podáváme polední menu 11:00 – 14:00',
+                'lunch.wed': 'Dnes podáváme polední menu 11:00 – 14:00. Dnes máme prodlouženou dobu do 21:00 🌙',
+                'lunch.weekend': 'O víkendu polední menu nepodáváme'
+            },
+            en: {
+                'nav.cafe': 'Café', 'nav.menu': 'Menu', 'nav.hours': 'Hours', 'nav.reservations': 'Reservations', 'nav.contact': 'Contact', 'nav.book': 'Book Table',
+                'hero.label': 'EST. 1884 · MASARYK SQUARE', 'hero.subtitle': 'Café in the First Republic style',
+                'hero.desc': 'Step into an era of elegance and grace. Enjoy specialty coffee and honest homemade desserts in the historic heart of Rožnov pod Radhoštěm.',
+                'hero.btn1': 'View Menu', 'hero.btn2': 'Book a Table',
+                'trust.1': 'Quality Coffee', 'trust.2': 'Homemade Frgály', 'trust.3': 'Summer Terrace', 'trust.4': 'Rožnov Center',
+                'story.subtitle': 'ABOUT THE CAFÉ', 'story.title': 'Our Story', 'story.est': 'ESTABLISHED / BUILDING FROM',
+                'story.p1': 'The history of our building on Masaryk Square dates back to 1884. Over the centuries, the place lived its own life – from its original use, through a hotel, a popular buffet, to a restaurant operating here since 2001.',
+                'story.p2': 'In March 2017, we opened Kavárna u Libuše. Our goal was to bring First Republic elegance back to Rožnov pod Radhoštěm, creating a place for peaceful meetings and quality gastronomy.',
+                'story.p3': 'We offer comfortable seating for 30 guests, complemented by a beautiful summer terrace. We are proud of our traditional homemade desserts, especially the famous frgály from nearby Horní Bečva.',
+                'menu.title': 'From Our Menu',
+                'menu.c1.title': 'Espresso & Coffees', 'menu.c1.desc': 'Carefully prepared coffee for every caffeine lover.',
+                'menu.c2.title': 'Teas & Hot Drinks', 'menu.c2.desc': 'A selection of quality teas and hot drinks to warm you up.',
+                'menu.c3.title': 'Lemonades & Soft Drinks', 'menu.c3.desc': 'Refreshing drinks prepared with care and love.',
+                'menu.c4.title': 'Lunch Menu', 'menu.c4.desc': 'Every workday we offer a selection of lunch menus. From 160 CZK.',
+                'menu.c5.title': 'Homemade Frgály', 'menu.c5.desc': 'Traditional Wallachian pie from Horní Bečva — an irresistible experience.',
+                'menu.c6.title': 'Desserts & Breakfast', 'menu.c6.desc': 'Homemade desserts and hearty breakfasts for a great start to the day.',
+                'lunch.title': 'Lunch Menu', 'lunch.note': 'Check the current menu on-site or call us.', 'lunch.cta': 'Call to check today\'s menu',
+                'lunch.soup': 'Celery cream soup (gluten-free)',
+                'lunch.m1': 'Pork roll "Záhorácký", mashed potatoes',
+                'lunch.m2': 'Serbian chicken risotto with vegetables, topped with cheese',
+                'lunch.m3': 'Spinach pancakes filled with bryndza, fried onions',
+                'hours.title': 'Opening Hours', 'loc.title': 'Where to Find Us',
+                'hours.mon': 'Monday', 'hours.tue': 'Tuesday', 'hours.wed': 'Wednesday', 'hours.thu': 'Thursday', 'hours.fri': 'Friday', 'hours.sat': 'Saturday', 'hours.sun': 'Sunday',
+                'hours.extended': '⭐ Extended operating hours', 'loc.cash': 'Note: Cash only payment',
+                'atm.title': 'Why Visit Us?',
+                'atm.1.title': 'Historic Environment', 'atm.1.desc': 'We host you in a building with a rich history dating back to 1884.',
+                'atm.2.title': 'First Republic Style', 'atm.2.desc': 'Interior full of elegance and nostalgia of interwar Czechoslovakia.',
+                'atm.3.title': 'Summer Terrace', 'atm.3.desc': 'Sunny terrace right on Masaryk Square in the heart of Rožnov.',
+                'atm.4.title': 'Traditional Specialties', 'atm.4.desc': 'Genuine Wallachian frgály and homemade desserts you won\'t find elsewhere.',
+                'res.title': 'Reservations', 'res.name': 'Name', 'res.contact': 'Phone / Email', 'res.date': 'Date and Time', 'res.guests': 'Number of Guests', 'res.note': 'Note',
+                'res.submit': 'Submit Reservation', 'res.confirm': 'Reservation is confirmed by phone.', 'res.toast': 'Thank you! We will contact you soon.',
+                'res.contactUs': 'Or Call Us', 'res.desc': 'We accept table reservations and large groups. Give us a call and we will be happy to accommodate you.',
+                'footer.rights': '© 2024 Kavárna u Libuše · Masaryk Square 16, Rožnov pod Radhoštěm',
+                'status.open': 'Open Now', 'status.closed': 'Closed',
+                'lunch.week': 'Serving lunch menu today 11:00 – 14:00',
+                'lunch.wed': 'Serving lunch menu today 11:00 – 14:00. Extended hours today until 21:00 🌙',
+                'lunch.weekend': 'We do not serve lunch menu on weekends'
+            },
+            de: {
+                'nav.cafe': 'Café', 'nav.menu': 'Speisekarte', 'nav.hours': 'Öffnungszeiten', 'nav.reservations': 'Reservierungen', 'nav.contact': 'Kontakt', 'nav.book': 'Tisch reservieren',
+                'hero.label': 'SEIT 1884 · MASARYK-PLATZ', 'hero.subtitle': 'Café im Stil der Ersten Republik',
+                'hero.desc': 'Treten Sie ein in eine Ära der Eleganz. Genießen Sie Kaffeespezialitäten und hausgemachte Desserts im historischen Herzen von Rožnov.',
+                'hero.btn1': 'Menü ansehen', 'hero.btn2': 'Tisch reservieren',
+                'trust.1': 'Qualitätskaffee', 'trust.2': 'Hausgemachte Frgály', 'trust.3': 'Sommerterrasse', 'trust.4': 'Zentrum von Rožnov',
+                'story.subtitle': 'ÜBER DAS CAFÉ', 'story.title': 'Unsere Geschichte', 'story.est': 'GEGRÜNDET / GEBÄUDE VON',
+                'story.p1': 'Die Geschichte unseres Gebäudes am Masaryk-Platz reicht bis ins Jahr 1884 zurück. Im Laufe der Jahrhunderte lebte der Ort sein eigenes Leben – vom Hotel bis zum Restaurant.',
+                'story.p2': 'Im März 2017 eröffneten wir die Kavárna u Libuše. Unser Ziel war es, die Eleganz der Ersten Republik zurückzubringen und einen Ort für friedliche Treffen und Gastronomie zu schaffen.',
+                'story.p3': 'Wir bieten 30 gemütliche Sitzplätze sowie eine schöne Sommerterrasse. Wir sind stolz auf unsere Desserts, insbesondere die berühmten Frgály aus Horní Bečva.',
+                'menu.title': 'Aus unserer Speisekarte',
+                'menu.c1.title': 'Espresso & Kaffee', 'menu.c1.desc': 'Sorgfältig zubereiteter Kaffee für jeden Koffeinliebhaber.',
+                'menu.c2.title': 'Tees & Heißgetränke', 'menu.c2.desc': 'Eine Auswahl an Qualitäts-Tees und Heißgetränken zum Aufwärmen.',
+                'menu.c3.title': 'Limonaden & Alkoholfreies', 'menu.c3.desc': 'Erfrischende Getränke mit Sorgfalt und Liebe zubereitet.',
+                'menu.c4.title': 'Mittagsmenü', 'menu.c4.desc': 'An Arbeitstagen bieten wir eine Auswahl an Mittagsmenüs. Ab 160 CZK.',
+                'menu.c5.title': 'Hausgemachte Frgály', 'menu.c5.desc': 'Traditioneller Kuchen aus Horní Bečva — ein Erlebnis.',
+                'menu.c6.title': 'Desserts & Frühstück', 'menu.c6.desc': 'Hausgemachte Desserts und Frühstück für einen tollen Start.',
+                'lunch.title': 'Mittagsmenü', 'lunch.note': 'Aktuelles Menü vor Ort oder rufen Sie uns an.', 'lunch.cta': 'Anrufen für das heutige Menü',
+                'lunch.soup': 'Selleriecremesuppe (glutenfrei)',
+                'lunch.m1': 'Schweineroulade, Kartoffelpüree',
+                'lunch.m2': 'Serbisches Hühnerrisotto mit Gemüse, mit Käse bestreut',
+                'lunch.m3': 'Spinatpfannkuchen gefüllt mit Brimsen, Röstzwiebeln',
+                'hours.title': 'Öffnungszeiten', 'loc.title': 'Wo Sie uns finden',
+                'hours.mon': 'Montag', 'hours.tue': 'Dienstag', 'hours.wed': 'Mittwoch', 'hours.thu': 'Donnerstag', 'hours.fri': 'Freitag', 'hours.sat': 'Samstag', 'hours.sun': 'Sonntag',
+                'hours.extended': '⭐ Verlängerte Öffnungszeiten', 'loc.cash': 'Hinweis: Nur Barzahlung',
+                'atm.title': 'Warum uns besuchen?',
+                'atm.1.title': 'Historisches Ambiente', 'atm.1.desc': 'Wir empfangen Sie in einem Gebäude mit reicher Geschichte seit 1884.',
+                'atm.2.title': 'Erste Republik Stil', 'atm.2.desc': 'Interieur voller Eleganz und Nostalgie der Zwischenkriegszeit.',
+                'atm.3.title': 'Sommerterrasse', 'atm.3.desc': 'Sonnige Terrasse direkt am Masaryk-Platz im Herzen von Rožnov.',
+                'atm.4.title': 'Traditionelle Spezialitäten', 'atm.4.desc': 'Echte Frgály und hausgemachte Desserts, die Sie nirgendwo sonst finden.',
+                'res.title': 'Reservierungen', 'res.name': 'Name', 'res.contact': 'Telefon / E-Mail', 'res.date': 'Datum und Uhrzeit', 'res.guests': 'Anzahl der Gäste', 'res.note': 'Notiz',
+                'res.submit': 'Reservierung senden', 'res.confirm': 'Reservierung wird telefonisch bestätigt.', 'res.toast': 'Danke! Wir melden uns bald.',
+                'res.contactUs': 'Oder rufen Sie an', 'res.desc': 'Wir akzeptieren Tischreservierungen. Rufen Sie uns an.',
+                'footer.rights': '© 2024 Kavárna u Libuše · Masaryk-Platz 16, Rožnov pod Radhoštěm',
+                'status.open': 'Jetzt geöffnet', 'status.closed': 'Geschlossen',
+                'lunch.week': 'Mittagsmenü heute 11:00 – 14:00',
+                'lunch.wed': 'Mittagsmenü heute 11:00 – 14:00. Verlängerte Öffnungszeiten bis 21:00 🌙',
+                'lunch.weekend': 'Am Wochenende servieren wir kein Mittagsmenü'
+            }
+        };
+
+        let currentLang = 'cs';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            // Update active state on toggles
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+
+            // Update text elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) el.textContent = translations[lang][key];
+            });
+
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) el.placeholder = translations[lang][key];
+            });
+
+            // Re-run dynamic functions
+            updateLiveStatus();
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => setLanguage(e.target.getAttribute('data-lang')));
+        });
+
+        // 3. Dynamic Logic: Day & Time Detectors
+        function updateLiveStatus() {
+            const now = new Date();
+            const day = now.getDay(); // 0 = Sun, 1 = Mon ...
+            const hour = now.getHours();
+            
+            // Lunch status
+            const lunchBadge = document.getElementById('lunch-status');
+            if (day >= 1 && day <= 5) {
+                if (day === 3) {
+                    lunchBadge.textContent = translations[currentLang]['lunch.wed'];
+                } else {
+                    lunchBadge.textContent = translations[currentLang]['lunch.week'];
+                }
+            } else {
+                lunchBadge.textContent = translations[currentLang]['lunch.weekend'];
+            }
+
+            // Highlight current day in list
+            document.querySelectorAll('#hours-list li').forEach(li => li.classList.remove('today'));
+            const todayLi = document.querySelector(`#hours-list li[data-day="${day}"]`);
+            if(todayLi) todayLi.classList.add('today');
+
+            // Open/Closed Status
+            // Open daily 8-18, Wed 8-21
+            let isOpen = false;
+            if (hour >= 8) {
+                if (day === 3 && hour < 21) isOpen = true;
+                else if (day !== 3 && hour < 18) isOpen = true;
+            }
+
+            const statusEl = document.getElementById('live-status');
+            const statusText = document.getElementById('live-status-text');
+            
+            if (isOpen) {
+                statusEl.className = 'live-status status-open';
+                statusText.textContent = translations[currentLang]['status.open'];
+            } else {
+                statusEl.className = 'live-status status-closed';
+                statusText.textContent = translations[currentLang]['status.closed'];
+            }
+        }
+
+        // 4. Scroll & UI Interactions
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(el => observer.observe(el));
+
+        // 5. Form Submission
+        const form = document.getElementById('booking-form');
+        const toast = document.getElementById('toast');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (form.checkValidity()) {
+                // Show toast
+                toast.textContent = translations[currentLang]['res.toast'];
+                toast.classList.add('show');
+                
+                // Hide toast after 4s
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 4000);
+
+                form.reset();
+            }
+        });
+
+        // Init
+        setLanguage('cs');
+
+    </script>
+</body>
+</html>
